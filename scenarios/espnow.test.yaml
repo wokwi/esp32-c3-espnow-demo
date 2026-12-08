@@ -1,0 +1,25 @@
+name: 'Each button toggles the LED on the other board'
+version: 1
+author: 'Wokwi'
+
+steps:
+  # Both boards boot together, so once esp1 is ready, esp2 is too
+  - wait-serial: 'Ready, my MAC is'
+
+  # Press the button on esp1: esp2 turns its LED on
+  - set-control: { part-id: btn1, control: pressed, value: 1 }
+  - wait-serial: { part-id: esp2, text: 'Received toggle from 24:0a:c4:00:01:10, LED on' }
+  - set-control: { part-id: btn1, control: pressed, value: 0 }
+  - expect-pin: { part-id: led2, pin: A, value: 1 }
+
+  # Press the button on esp2: esp1 turns its LED on
+  - set-control: { part-id: btn2, control: pressed, value: 1 }
+  - wait-serial: 'Received toggle from 24:0a:c4:00:01:11, LED on'
+  - set-control: { part-id: btn2, control: pressed, value: 0 }
+  - expect-pin: { part-id: led1, pin: A, value: 1 }
+
+  # Press the button on esp1 again: it now knows esp2's MAC, and esp2 turns its LED off
+  - set-control: { part-id: btn1, control: pressed, value: 1 }
+  - wait-serial: { part-id: esp2, text: 'Received toggle from 24:0a:c4:00:01:10, LED off' }
+  - set-control: { part-id: btn1, control: pressed, value: 0 }
+  - expect-pin: { part-id: led2, pin: A, value: 0 }

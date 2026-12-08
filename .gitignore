@@ -1,0 +1,17 @@
+# ESP-IDF
+sdkconfig
+sdkconfig.old
+managed_components/
+
+# Keep only the prebuilt firmware that wokwi.toml points at; the rest of build/
+# is rebuilt by `idf.py build`.
+build/*
+!build/flasher_args.json
+!build/espnow-demo.bin
+!build/espnow-demo.elf
+!build/bootloader/
+build/bootloader/*
+!build/bootloader/bootloader.bin
+!build/partition_table/
+build/partition_table/*
+!build/partition_table/partition-table.bin

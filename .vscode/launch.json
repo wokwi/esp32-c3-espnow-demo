@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "esp1",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/espnow-demo.elf",
+      "cwd": "${workspaceFolder}",
+      "MIMode": "gdb",
+      "miDebuggerPath": "${command:espIdf.getToolchainGdb}",
+      "miDebuggerServerAddress": "localhost:3333",
+      "sourceFileMap": { "/IDF_PROJECT": "${workspaceFolder}" }
+    },
+    {
+      "name": "esp2",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${workspaceFolder}/build/espnow-demo.elf",
+      "cwd": "${workspaceFolder}",
+      "MIMode": "gdb",
+      "miDebuggerPath": "${command:espIdf.getToolchainGdb}",
+      "miDebuggerServerAddress": "localhost:3334",
+      "sourceFileMap": { "/IDF_PROJECT": "${workspaceFolder}" }
+    }
+  ],
+  "compounds": [{ "name": "Both boards", "configurations": ["esp1", "esp2"] }]
+}

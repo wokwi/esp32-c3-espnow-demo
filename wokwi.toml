@@ -1,0 +1,16 @@
+# Wokwi project configuration: https://docs.wokwi.com/vscode/project-config
+# One [[mcu]] entry per board, in diagram order. Both boards run the same firmware.
+[wokwi]
+version = 1
+
+[[mcu]]
+part = 'esp1'
+firmware = 'build/flasher_args.json'
+elf = 'build/espnow-demo.elf'
+gdbServerPort = 3333
+
+[[mcu]]
+part = 'esp2'
+firmware = 'build/flasher_args.json'
+elf = 'build/espnow-demo.elf'
+gdbServerPort = 3334
